@@ -1,203 +1,303 @@
 const facilities = [
-  {
-    name: "Main Hall",
-    location: "Ground Floor",
-    capacity: 120,
-    status: "Available",
-  },
-  {
-    name: "Meeting Room A",
-    location: "Level 2",
-    capacity: 16,
-    status: "Available",
-  },
-  {
-    name: "Computer Lab",
-    location: "Level 3",
-    capacity: 34,
-    status: "In use",
-  },
-];
-
-const bookings = [
-  {
-    facility: "Meeting Room A",
-    organizer: "Aina Rahman",
-    date: "Today",
-    time: "10:00 AM - 11:30 AM",
-    status: "Approved",
-  },
-  {
-    facility: "Main Hall",
-    organizer: "Student Council",
-    date: "Tomorrow",
-    time: "2:00 PM - 4:00 PM",
-    status: "Pending",
-  },
-  {
-    facility: "Computer Lab",
-    organizer: "ICT Club",
-    date: "Jun 24",
-    time: "9:00 AM - 12:00 PM",
-    status: "Approved",
-  },
+  "Dewan Berunai",
+  "Dewan Pulai",
+  "Dewan Besar",
+  "Dewan Seri Inang",
+  "Makmal Komputer 2",
+  "Greenscreen",
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f6f7f4] text-[#1f2a24]">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-8 sm:px-8 lg:px-10">
-        <header className="flex flex-col gap-5 border-b border-[#d9ded4] pb-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#547060]">
-              Facility Booking System
+    <main className="min-h-screen bg-[#f4f6f9] text-[#071b33]">
+      <header className="border-b border-[#d8dee8] bg-white px-5 py-4">
+        <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
+          IPGK Perlis Facility Booking & Attendee Identification Management System
+        </h1>
+
+        <p className="mt-1 text-lg text-[#536983] sm:text-xl">
+          Self-service booking, attendee registration, approval workflow and
+          security verification.
+        </p>
+
+        <div className="mt-4 rounded-md border border-[#d8dee8] bg-[#f8fafc] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-semibold">
+              Booking Reference:
+              <span className="ml-2 text-[#0b5cab]">
+                BK-IPGK-2026-001
+              </span>
             </p>
-            <h1 className="mt-3 text-4xl font-semibold text-[#18221c] sm:text-5xl">
-              Book rooms without the back-and-forth.
-            </h1>
+
+            <p className="font-semibold">
+              Status:
+              <span className="ml-2 text-[#b44e00]">
+                Pending Approval
+              </span>
+            </p>
           </div>
-          <div className="grid grid-cols-3 gap-3 text-center md:min-w-80">
-            <div className="border border-[#d9ded4] bg-white p-4">
-              <p className="text-2xl font-semibold">3</p>
-              <p className="mt-1 text-xs text-[#68756c]">Facilities</p>
-            </div>
-            <div className="border border-[#d9ded4] bg-white p-4">
-              <p className="text-2xl font-semibold">2</p>
-              <p className="mt-1 text-xs text-[#68756c]">Available</p>
-            </div>
-            <div className="border border-[#d9ded4] bg-white p-4">
-              <p className="text-2xl font-semibold">1</p>
-              <p className="mt-1 text-xs text-[#68756c]">Pending</p>
-            </div>
+        </div>
+      </header>
+
+      <section className="mx-auto grid w-full max-w-[1700px] gap-8 px-5 py-9 lg:grid-cols-[1.2fr_0.8fr]">
+
+        {/* BOOKING FORM */}
+        <section className="rounded-lg border border-[#cfd8e6] bg-white p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold">Booking Request</h2>
+
+            <span className="rounded-full bg-[#fff2e7] px-4 py-2 text-base font-bold text-[#b44e00]">
+              Pending Approval
+            </span>
           </div>
-        </header>
 
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <section className="border border-[#d9ded4] bg-white p-5">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-semibold">Facilities</h2>
-              <button className="border border-[#1f2a24] px-4 py-2 text-sm font-medium text-[#1f2a24]">
-                Add facility
-              </button>
-            </div>
+          <form className="mt-8 grid gap-5">
 
-            <div className="mt-5 grid gap-4">
-              {facilities.map((facility) => (
-                <article
-                  className="grid gap-4 border border-[#e2e6de] p-4 sm:grid-cols-[1fr_auto]"
-                  key={facility.name}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-semibold">{facility.name}</h3>
-                      <span
-                        className={`px-2 py-1 text-xs font-medium ${
-                          facility.status === "Available"
-                            ? "bg-[#dce9dd] text-[#245436]"
-                            : "bg-[#f2dfcf] text-[#7a3f1d]"
-                        }`}
-                      >
-                        {facility.status}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm text-[#657166]">
-                      {facility.location} · Capacity {facility.capacity}
-                    </p>
-                  </div>
-                  <button className="h-10 border border-[#d9ded4] px-4 text-sm font-medium">
-                    Select
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="border border-[#d9ded4] bg-white p-5">
-            <h2 className="text-xl font-semibold">New booking</h2>
-            <form className="mt-5 grid gap-4">
-              <label className="grid gap-2 text-sm font-medium">
+            <div className="grid gap-5 md:grid-cols-2">
+              <label className="grid gap-2 text-lg font-bold">
                 Facility
-                <select className="h-11 border border-[#cfd6ca] bg-white px-3 text-sm">
+                <select className="h-14 rounded-md border border-[#cfd8e6] bg-white px-4 text-lg font-semibold text-black">
+                  <option>Select facility</option>
+
                   {facilities.map((facility) => (
-                    <option key={facility.name}>{facility.name}</option>
+                    <option key={facility}>{facility}</option>
                   ))}
                 </select>
               </label>
 
-              <label className="grid gap-2 text-sm font-medium">
-                Your name
+              <label className="grid gap-2 text-lg font-bold">
+                Date
                 <input
-                  className="h-11 border border-[#cfd6ca] px-3 text-sm"
-                  placeholder="Enter organizer name"
-                  type="text"
+                  type="date"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg font-semibold text-black"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              <label className="grid gap-2 text-lg font-bold">
+                Start Time
+                <input
+                  type="time"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg font-semibold text-black"
                 />
               </label>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="grid gap-2 text-sm font-medium">
-                  Start
-                  <input
-                    className="h-11 border border-[#cfd6ca] px-3 text-sm"
-                    type="datetime-local"
-                  />
+              <label className="grid gap-2 text-lg font-bold">
+                End Time
+                <input
+                  type="time"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg font-semibold text-black"
+                />
+              </label>
+            </div>
+
+            <label className="grid gap-2 text-lg font-bold">
+              Purpose of Event
+              <textarea
+                className="min-h-32 rounded-md border border-[#cfd8e6] px-4 py-3 text-lg font-semibold text-black"
+                placeholder="Example: Seminar, workshop, training, meeting, recording session"
+              />
+            </label>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              <label className="grid gap-2 text-lg font-bold">
+                Organizer Name
+                <input className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg" />
+              </label>
+
+              <label className="grid gap-2 text-lg font-bold">
+                Organizer IC Number
+                <input
+                  placeholder="990101-14-1234"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg"
+                />
+              </label>
+
+              <label className="grid gap-2 text-lg font-bold">
+                Organizer Email
+                <input
+                  type="email"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg"
+                />
+              </label>
+
+              <label className="grid gap-2 text-lg font-bold">
+                Organizer Contact
+                <input
+                  type="tel"
+                  className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg"
+                />
+              </label>
+            </div>
+
+            <label className="grid gap-2 text-lg font-bold">
+              Bulk Attendee Upload
+              <input
+                type="file"
+                className="h-14 rounded-md border border-[#cfd8e6] px-4 py-3 text-lg file:mr-3 file:rounded file:border file:border-[#9aa8ba] file:bg-white file:px-3 file:py-1"
+              />
+            </label>
+
+            {/* ATTENDEE SECTION */}
+            <section className="mt-2 rounded-md border border-[#d8dee8] bg-[#f8fafc] p-5">
+              <h3 className="text-xl font-bold">
+                Manual Attendee Registration
+              </h3>
+
+              <div className="mt-4 grid gap-4 md:grid-cols-4">
+                <label className="grid gap-2 text-base font-bold">
+                  Attendee Name
+                  <input className="h-12 rounded-md border border-[#cfd8e6] bg-white px-3 text-base" />
                 </label>
-                <label className="grid gap-2 text-sm font-medium">
-                  End
-                  <input
-                    className="h-11 border border-[#cfd6ca] px-3 text-sm"
-                    type="datetime-local"
-                  />
+
+                <label className="grid gap-2 text-base font-bold">
+                  ID / IC
+                  <input className="h-12 rounded-md border border-[#cfd8e6] bg-white px-3 text-base" />
+                </label>
+
+                <label className="grid gap-2 text-base font-bold">
+                  Role
+                  <select className="h-12 rounded-md border border-[#cfd8e6] bg-white px-3 text-base">
+                    <option>Student</option>
+                    <option>Staff</option>
+                    <option>Speaker</option>
+                    <option>External Guest</option>
+                  </select>
+                </label>
+
+                <label className="grid gap-2 text-base font-bold">
+                  Contact Number
+                  <input className="h-12 rounded-md border border-[#cfd8e6] bg-white px-3 text-base" />
                 </label>
               </div>
 
-              <label className="grid gap-2 text-sm font-medium">
-                Purpose
-                <textarea
-                  className="min-h-24 border border-[#cfd6ca] px-3 py-2 text-sm"
-                  placeholder="Short reason for the booking"
-                />
-              </label>
-
-              <button className="h-11 bg-[#1f2a24] px-4 text-sm font-semibold text-white">
-                Request booking
+              <button
+                type="button"
+                className="mt-4 rounded-md bg-[#0b5cab] px-5 py-3 text-base font-bold text-white"
+              >
+                Add Attendee
               </button>
-            </form>
-          </section>
-        </div>
+            </section>
 
-        <section className="border border-[#d9ded4] bg-white p-5">
-          <h2 className="text-xl font-semibold">Recent bookings</h2>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+            <button className="mt-2 h-14 rounded-md bg-[#071b33] px-5 text-lg font-bold text-white">
+              Submit Booking Request
+            </button>
+          </form>
+        </section>
+
+        {/* SECURITY VIEW */}
+        <section className="rounded-lg border border-[#cfd8e6] bg-white p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold">
+              Security Identification View
+            </h2>
+
+            <span className="rounded-full bg-[#e2faef] px-4 py-2 text-base font-bold text-[#008348]">
+              Approved List
+            </span>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <label className="grid gap-2 text-lg font-bold">
+              Search Date
+              <input
+                type="date"
+                className="h-14 rounded-md border border-[#cfd8e6] px-4 text-lg font-semibold text-black"
+              />
+            </label>
+
+            <label className="grid gap-2 text-lg font-bold">
+              Facility
+              <select className="h-14 rounded-md border border-[#cfd8e6] bg-white px-4 text-lg font-semibold text-black">
+                <option>All facilities</option>
+
+                {facilities.map((facility) => (
+                  <option key={facility}>{facility}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#d9ded4] text-[#657166]">
-                  <th className="py-3 pr-4 font-medium">Facility</th>
-                  <th className="py-3 pr-4 font-medium">Organizer</th>
-                  <th className="py-3 pr-4 font-medium">Date</th>
-                  <th className="py-3 pr-4 font-medium">Time</th>
-                  <th className="py-3 font-medium">Status</th>
+                <tr className="border-b border-[#d5deeb] text-[#536983]">
+                  <th className="py-3">NAME</th>
+                  <th className="py-3">ID / IC</th>
+                  <th className="py-3">ROLE</th>
+                  <th className="py-3">STATUS</th>
                 </tr>
               </thead>
+
               <tbody>
-                {bookings.map((booking) => (
-                  <tr className="border-b border-[#edf0ea]" key={booking.facility}>
-                    <td className="py-4 pr-4 font-medium">{booking.facility}</td>
-                    <td className="py-4 pr-4 text-[#4c594f]">{booking.organizer}</td>
-                    <td className="py-4 pr-4 text-[#4c594f]">{booking.date}</td>
-                    <td className="py-4 pr-4 text-[#4c594f]">{booking.time}</td>
-                    <td className="py-4">
-                      <span
-                        className={`px-2 py-1 text-xs font-medium ${
-                          booking.status === "Approved"
-                            ? "bg-[#dce9dd] text-[#245436]"
-                            : "bg-[#fff1c7] text-[#725510]"
-                        }`}
-                      >
-                        {booking.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                <tr>
+                  <td className="py-4">Ahmad Bin Ali</td>
+                  <td className="py-4">990101-14-1234</td>
+                  <td className="py-4">Student</td>
+                  <td className="py-4">
+                    <span className="rounded bg-green-100 px-2 py-1 text-green-700">
+                      Approved
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td className="py-4">Nur Aisyah</td>
+                  <td className="py-4">000505-07-5678</td>
+                  <td className="py-4">Staff</td>
+                  <td className="py-4">
+                    <span className="rounded bg-yellow-100 px-2 py-1 text-yellow-700">
+                      Pending
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      {/* ADMIN PANEL */}
+      <section className="mx-auto max-w-[1700px] px-5 pb-10">
+        <section className="rounded-lg border border-[#cfd8e6] bg-white p-7">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold">
+              Admin Approval Panel
+            </h2>
+
+            <span className="rounded-full bg-[#eef6ff] px-4 py-2 font-bold text-[#0b5cab]">
+              Admin Access
+            </span>
+          </div>
+
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b">
+                  <th className="py-3 text-left">Booking Ref</th>
+                  <th className="py-3 text-left">Facility</th>
+                  <th className="py-3 text-left">Organizer</th>
+                  <th className="py-3 text-left">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td className="py-4">BK-IPGK-2026-001</td>
+                  <td className="py-4">Dewan Besar</td>
+                  <td className="py-4">Ahmad Bin Ali</td>
+
+                  <td className="py-4 flex gap-2">
+                    <button className="rounded bg-green-600 px-4 py-2 text-white">
+                      Approve
+                    </button>
+
+                    <button className="rounded bg-red-600 px-4 py-2 text-white">
+                      Reject
+                    </button>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
