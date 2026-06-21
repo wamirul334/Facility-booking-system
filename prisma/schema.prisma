@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Facility {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  location    String?
+  capacity    Int?
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  userId     String
+  facilityId String
+  startsAt   DateTime
+  endsAt     DateTime
+  purpose    String?
+  status     BookingStatus @default(PENDING)
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facility   Facility      @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([facilityId])
+  @@index([startsAt, endsAt])
+}
